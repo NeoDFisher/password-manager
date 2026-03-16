@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "passman"
+version = "1.0.0"
+description = "A local encrypted password manager CLI"
+requires-python = ">=3.11"
+dependencies = [
+    "cryptography>=41.0",
+]
+
+[project.scripts]
+passman = "password_manager.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["password_manager*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
